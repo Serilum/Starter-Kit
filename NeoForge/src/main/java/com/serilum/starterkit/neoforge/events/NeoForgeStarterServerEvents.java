@@ -29,6 +29,13 @@ public class NeoForgeStarterServerEvents {
 	}
 
 	@SubscribeEvent
+	public static void onChangeDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
+		if (e.getEntity() instanceof ServerPlayer serverPlayer) {
+			StarterServerEvents.onChangeDimension(serverPlayer, e.getTo());
+		}
+	}
+
+	@SubscribeEvent
 	public static void registerCommands(RegisterCommandsEvent e) {
 		CommandStarterkit.register(e.getDispatcher());
 	}

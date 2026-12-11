@@ -1,9 +1,8 @@
 package com.serilum.starterkit;
 
-import com.mojang.brigadier.ParseResults;
 import com.serilum.collective.check.RegisterMod;
 import com.serilum.collective.check.ShouldLoadCheck;
-import com.serilum.collective.fabric.callbacks.CollectiveCommandEvents;
+import com.serilum.collective.fabric.callbacks.CollectivePlayerEvents;
 import com.serilum.starterkit.cmds.CommandStarterkit;
 import com.serilum.starterkit.events.StarterServerEvents;
 import com.serilum.starterkit.util.Reference;
@@ -12,7 +11,6 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,16 +37,16 @@ public class ModFabric implements ModInitializer {
 			StarterServerEvents.onServerStarting(minecraftServer);
 		});
 
-		ServerEntityEvents.ENTITY_LOAD.register((Entity entity, ServerLevel world) -> {
-			StarterServerEvents.onSpawn(world, entity);
+		ServerEntityEvents.ENTITY_LOAD.register((Entity entity, ServerLevel serverLevel) -> {
+			StarterServerEvents.onSpawn(serverLevel, entity);
 		});
 
 		ServerPlayerEvents.AFTER_RESPAWN.register((ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) -> {
 			StarterServerEvents.onRespawn(newPlayer, alive);
 		});
 
-		CollectiveCommandEvents.ON_COMMAND_PARSE.register((String string, ParseResults<CommandSourceStack> parse) -> {
-			StarterServerEvents.onCommand(string, parse);
+		CollectivePlayerEvents.PLAYER_CHANGE_DIMENSION.register((ServerLevel serverLevel, ServerPlayer serverPlayer) -> {
+			StarterServerEvents.onChangeDimension(serverPlayer, serverLevel.dimension());
 		});
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {

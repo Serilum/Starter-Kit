@@ -7,7 +7,10 @@ import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Variables;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
 
 import java.io.File;
 import java.util.Comparator;
@@ -115,6 +118,19 @@ public class Util {
 			return s;
 		}
 		return s.substring(0, s.length()-1);
+	}
+
+	public static boolean isFTBTeamBasesBaseDimension(ResourceKey<Level> dimension) {
+		Identifier dimensionId = dimension.identifier();
+		if (!dimensionId.getNamespace().equals("ftbteambases")) {
+			return false;
+		}
+
+		return !dimensionId.getPath().contains("lobby");
+	}
+
+	public static String getVisitedFTBTeamBaseTag(ResourceKey<Level> dimension) {
+		return Reference.MOD_ID + ".visited_ftbteambase." + dimension.identifier().getPath();
 	}
 
 	private boolean listHaveEqualObjects(List<?> listA, List<?> listB) {

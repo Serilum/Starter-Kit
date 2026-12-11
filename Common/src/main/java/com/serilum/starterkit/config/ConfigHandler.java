@@ -23,7 +23,7 @@ public class ConfigHandler extends DuskConfig {
 
 	@Entry public static boolean announcePlayerKitChoiceInDedicatedServer = true;
 
-	@Entry public static boolean enableFTBIslandCreateCompatibility = true;
+	@Entry public static boolean enableFTBTeamBasesCompatibility = false;
 
 	public static void initConfig() {
 		configMetaData.put("randomizeMultipleKitsToggle", Arrays.asList(
@@ -60,8 +60,8 @@ public class ConfigHandler extends DuskConfig {
 			"Whether an announcement should be broadcasted to the server whenever a new player makes a kit choice. 'randomizeMultipleKitsToggle' must be disabled, and there must be at least 2 starter kits available."
 		));
 
-		configMetaData.put("enableFTBIslandCreateCompatibility", Arrays.asList(
-			"Whether the starter kit should be re-set after the '/ftbteamislands create' command from FTB Team Islands. Does nothing when it's not installed."
+		configMetaData.put("enableFTBTeamBasesCompatibility", Arrays.asList(
+			"Whether the starter kit should be re-set the first time a player enters a base dimension from FTB Team Bases. Does nothing when it's not installed."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);

@@ -1,9 +1,9 @@
 package com.serilum.starterkit;
 
 import com.mojang.brigadier.ParseResults;
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveCommandEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveCommandEvents;
 import com.serilum.starterkit.cmds.CommandStarterkit;
 import com.serilum.starterkit.events.StarterServerEvents;
 import com.serilum.starterkit.util.Reference;

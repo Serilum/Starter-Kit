@@ -53,7 +53,7 @@ public class StarterKitInventoryMenu extends AbstractCraftingMenu {
 
 		for (i = 0; i < 4; ++i) {
 			final EquipmentSlot equipmentSlot = SLOT_IDS[i];
-			this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, 39 - i, 8, 8 + i * 18) {
+			this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, 39 - i, 8, 8 + i * 18, Slot.Section.EQUIPMENT) {
 				public void setByPlayer(@NotNull ItemStack newStack, @NotNull ItemStack oldStack) {
 					StarterKitInventoryMenu.onEquipItem(owner, equipmentSlot, newStack, oldStack);
 					super.setByPlayer(newStack, oldStack);
@@ -80,15 +80,15 @@ public class StarterKitInventoryMenu extends AbstractCraftingMenu {
 
 		for (i = 0; i < 3; ++i) {
 			for (j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, j + (i + 1) * 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, j + (i + 1) * 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (i = 0; i < 9; ++i) {
-			this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, i, 8 + i * 18, 142));
+			this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
 		}
 
-		this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, 40, 77, 62) {
+		this.addSlot(new Slot(VariablesClient.cachedStarterKitInventory, 40, 77, 62, Slot.Section.EQUIPMENT) {
 			public void setByPlayer(@NotNull ItemStack newStack, @NotNull ItemStack oldStack) {
 				StarterKitInventoryMenu.onEquipItem(owner, EquipmentSlot.OFFHAND, newStack, oldStack);
 				super.setByPlayer(newStack, oldStack);

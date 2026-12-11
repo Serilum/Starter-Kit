@@ -2,6 +2,7 @@ package com.serilum.starterkit.inventory;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
@@ -15,47 +16,87 @@ import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class StarterKitAbstractRecipeBookScreen<T extends RecipeBookMenu> extends StarterKitAbstractContainerScreen<T> implements RecipeUpdateListener {
 	private final RecipeBookComponent<?> recipeBookComponent;
-	private boolean widthTooNarrow;
 
-	public StarterKitAbstractRecipeBookScreen(T $$0, RecipeBookComponent<?> $$1, Inventory $$2, Component $$3) {
-		super($$0, $$2, $$3);
-		this.recipeBookComponent = $$1;
+	public StarterKitAbstractRecipeBookScreen(T menu, RecipeBookComponent<?> recipeBookComponent, Inventory playerInventory, Component title) {
+		super(menu, playerInventory, title);
+		this.recipeBookComponent = recipeBookComponent;
 	}
 
+	@Override
 	protected void init() {
 		super.init();
-		this.widthTooNarrow = this.width < 379;
-		this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow);
-		this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
+		this.recipeBookComponent.init(this.width, this.height, this.minecraft);
+		this.updateScreenPositions();
 		this.initButton();
 	}
 
 	protected abstract ScreenPosition getRecipeBookButtonPosition();
 
 	private void initButton() {
-		ScreenPosition $$0 = this.getRecipeBookButtonPosition();
-		this.addRenderableWidget(new ImageButton($$0.x(), $$0.y(), 20, 18, RecipeBookComponent.RECIPE_BUTTON_SPRITES, ($$0x) -> {
+		ScreenPosition buttonPosition = this.getRecipeBookButtonPosition();
+		this.addWidget(this.recipeBookComponent);
+		this.addRenderableWidget(new ImageButton(buttonPosition.x(), buttonPosition.y(), 20, 18, RecipeBookComponent.RECIPE_BUTTON_SPRITES, (button) -> {
 			this.recipeBookComponent.toggleVisibility();
-			this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-			ScreenPosition $$1 = this.getRecipeBookButtonPosition();
-			$$0x.setPosition($$1.x(), $$1.y());
+			this.updateScreenPositions();
+			ScreenPosition updatedButtonPosition = this.getRecipeBookButtonPosition();
+			button.setPosition(updatedButtonPosition.x(), updatedButtonPosition.y());
 			this.onRecipeBookButtonClick();
 		}));
-		this.addWidget(this.recipeBookComponent);
+		this.recipeBookComponent.setTabOrderGroup(0);
+	}
+
+	@Override
+	public void updateScreenPositions() {
+		if (this.recipeBookComponent.isVisible() && !this.recipeBookComponent.isWidthTooNarrow()) {
+			this.leftPos = 177 + (this.width - this.imageWidth - 200) / 2;
+		}
+		else {
+			this.leftPos = (this.width - this.imageWidth) / 2;
+		}
+
+		super.updateScreenPositions();
 	}
 
 	protected void onRecipeBookButtonClick() {
 	}
 
-	public void render(@NotNull GuiGraphicsExtractor $$0, int $$1, int $$2, float $$3) {
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		if (this.recipeBookComponent.isVisible() && this.recipeBookComponent.isWidthTooNarrow()) {
+			this.extractBackground(guiGraphics);
+		}
+		else {
+			super.extractContents(guiGraphics);
+		}
 
+		guiGraphics.nextStratum();
+		this.recipeBookComponent.extractRenderState(guiGraphics);
+		guiGraphics.nextStratum();
+		this.extractCarriedItem(guiGraphics);
 	}
 
-	protected void renderSlots(GuiGraphicsExtractor $$0) {
+	@Override
+	protected void updateSlotWidgets() {
+		List<SlotWidget> slotWidgets = new ArrayList<>();
 
+		for (Slot slot : this.menu.slots) {
+			slotWidgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltipWithCustomEmpty(this.minecraft, this.recipeBookComponent::getGhostSlotTooltip)));
+		}
+
+		this.setSlotWidgets(slotWidgets);
+	}
+
+	@Override
+	protected void extractSlots(GuiGraphicsExtractor guiGraphics) {
+		super.extractSlots(guiGraphics);
+		this.recipeBookComponent.extractGhostRecipe(guiGraphics, this.leftPos, this.topPos, this.isBiggerResultSlot());
 	}
 
 	protected boolean isBiggerResultSlot() {
@@ -66,47 +107,65 @@ public abstract class StarterKitAbstractRecipeBookScreen<T extends RecipeBookMen
 		return this.recipeBookComponent.charTyped(characterEvent) || super.charTyped(characterEvent);
 	}
 
+	@Override
 	public boolean keyPressed(@NotNull KeyEvent keyEvent) {
 		return this.recipeBookComponent.keyPressed(keyEvent) || super.keyPressed(keyEvent);
 	}
 
+	@Override
 	public boolean isInputCaptured() {
 		return super.isInputCaptured() || this.recipeBookComponent.capturesInput();
 	}
 
-	public boolean mouseClicked(@NotNull MouseButtonEvent mouseButtonEvent, boolean $$1) {
-		if (this.recipeBookComponent.mouseClicked(mouseButtonEvent, $$1)) {
+	@Override
+	public boolean mouseClicked(@NotNull MouseButtonEvent mouseButtonEvent, boolean doubleClick) {
+		if (this.recipeBookComponent.mouseClicked(mouseButtonEvent, doubleClick)) {
 			this.setFocused(this.recipeBookComponent);
 			return true;
-		} else {
-			return this.widthTooNarrow && this.recipeBookComponent.isVisible() || super.mouseClicked(mouseButtonEvent, $$1);
 		}
+
+		if (this.recipeBookComponent.isWidthTooNarrow() && this.recipeBookComponent.isVisible()) {
+			return true;
+		}
+
+		return super.mouseClicked(mouseButtonEvent, doubleClick);
 	}
 
-	protected boolean isHovering(int $$0, int $$1, int $$2, int $$3, double $$4, double $$5) {
-		return (!this.widthTooNarrow || !this.recipeBookComponent.isVisible()) && super.isHovering($$0, $$1, $$2, $$3, $$4, $$5);
+	@Override
+	@Nullable
+	protected SlotWidget getHoveredSlot() {
+		if (this.recipeBookComponent.isWidthTooNarrow() && this.recipeBookComponent.isVisible()) {
+			return null;
+		}
+
+		return super.getHoveredSlot();
 	}
 
-	protected boolean hasClickedOutside(double $$0, double $$1, int $$2, int $$3) {
-		boolean $$4 = $$0 < (double)$$2 || $$1 < (double)$$3 || $$0 >= (double)($$2 + this.imageWidth) || $$1 >= (double)($$3 + this.imageHeight);
-		return this.recipeBookComponent.hasClickedOutside($$0, $$1, this.leftPos, this.topPos, this.imageWidth, this.imageHeight) && $$4;
+	@Override
+	protected boolean hasClickedOutside(double mouseX, double mouseY) {
+		boolean clickedOutside = super.hasClickedOutside(mouseX, mouseY);
+		return this.recipeBookComponent.hasClickedOutside(mouseX, mouseY, this.leftPos, this.topPos, this.imageWidth, this.imageHeight) && clickedOutside;
 	}
 
-	protected void slotClicked(Slot $$0, int $$1, int $$2, ContainerInput $$3) {
-		super.slotClicked($$0, $$1, $$2, $$3);
-		this.recipeBookComponent.slotClicked($$0);
+	@Override
+	protected void slotClicked(@Nullable SlotWidget slotWidget, int slotId, int mouseButton, ContainerInput containerInput) {
+		super.slotClicked(slotWidget, slotId, mouseButton, containerInput);
+		this.recipeBookComponent.slotClicked(slotWidget);
 	}
 
+	@Override
 	public void containerTick() {
 		super.containerTick();
 		this.recipeBookComponent.tick();
 	}
 
+	@Override
 	public void recipesUpdated() {
 		this.recipeBookComponent.recipesUpdated();
 	}
 
-	public void fillGhostRecipe(@NotNull RecipeDisplay $$0) {
-		this.recipeBookComponent.fillGhostRecipe($$0);
+	@Override
+	public void fillGhostRecipe(@NotNull RecipeDisplay recipeDisplay) {
+		this.recipeBookComponent.fillGhostRecipe(recipeDisplay);
 	}
 }

@@ -1,8 +1,8 @@
 package com.serilum.starterkit.util;
 
-import com.natamus.collective.functions.DataFunctions;
-import com.natamus.collective.functions.StringFunctions;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.DataFunctions;
+import com.serilum.collective.functions.StringFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Variables;
 import net.minecraft.network.chat.Component;

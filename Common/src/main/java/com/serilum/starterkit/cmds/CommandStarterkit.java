@@ -1,8 +1,7 @@
 package com.serilum.starterkit.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Constants;
 import com.serilum.starterkit.data.Variables;
@@ -17,6 +16,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -36,28 +36,28 @@ public class CommandStarterkit {
 				}))
 
 				.then(Commands.literal("info")
-				.then(Commands.argument("kit_name", StringArgumentType.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
+				.then(Commands.argument("kit_name", StringArgument.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 
-					String kitName = Util.findCorrectKitNameFromInput(StringArgumentType.getString(command, "kit_name"));
+					String kitName = Util.findCorrectKitNameFromInput(StringArgument.getString(command, "kit_name"));
 
 					return StarterGearFunctions.showKitInformation(source.getLevel(), source, null, kitName);
 				})))
 				.then(Commands.literal("info")
-				.then(Commands.argument("kit_name", StringArgumentType.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
+				.then(Commands.argument("kit_name", StringArgument.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
 				.then(Commands.argument("target", EntityArgument.player())
 				.executes((command) -> {
 					if (!permissionCheck(command.getSource())) { return 0; }
 
 					Player targetPlayer = EntityArgument.getPlayer(command, "target");
-					String kitName = Util.findCorrectKitNameFromInput(StringArgumentType.getString(command, "kit_name"));
+					String kitName = Util.findCorrectKitNameFromInput(StringArgument.getString(command, "kit_name"));
 
 					return StarterGearFunctions.showKitInformation(targetPlayer.level(), null, targetPlayer, kitName);
 				}))))
 
 				.then(Commands.literal("choose")
-				.then(Commands.argument("kit_name", StringArgumentType.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
+				.then(Commands.argument("kit_name", StringArgument.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!source.isPlayer()) {
@@ -72,7 +72,7 @@ public class CommandStarterkit {
 						return 0;
 					}
 
-					String kitName = Util.findCorrectKitNameFromInput(StringArgumentType.getString(command, "kit_name"));
+					String kitName = Util.findCorrectKitNameFromInput(StringArgument.getString(command, "kit_name"));
 					if (!Variables.starterGearEntries.containsKey(kitName)) {
 						MessageFunctions.sendTranslatableMessage(source, "collective.starterkit.message.starterkitexist", ChatFormatting.RED, kitName);
 						return 0;
@@ -93,9 +93,9 @@ public class CommandStarterkit {
 					return processCommand(command.getSource(), "", true);
 				}))
 				.then(Commands.literal("add")
-				.then(Commands.argument("kit_name", StringArgumentType.string())
+				.then(Commands.argument("kit_name", StringArgument.string())
 				.executes((command) -> {
-					return processCommand(command.getSource(), StringArgumentType.getString(command, "kit_name"), true);
+					return processCommand(command.getSource(), StringArgument.getString(command, "kit_name"), true);
 				})))
 
 				.then(Commands.literal("set")
@@ -103,18 +103,18 @@ public class CommandStarterkit {
 					return processCommand(command.getSource(), "", false);
 				}))
 				.then(Commands.literal("set")
-				.then(Commands.argument("kit_name", StringArgumentType.string())
+				.then(Commands.argument("kit_name", StringArgument.string())
 				.executes((command) -> {
-					return processCommand(command.getSource(), StringArgumentType.getString(command, "kit_name"), false);
+					return processCommand(command.getSource(), StringArgument.getString(command, "kit_name"), false);
 				})))
 
 				.then(Commands.literal("deactivate")
-				.then(Commands.argument("kit_name", StringArgumentType.string()).suggests(StarterCommandFunctions.activeKitSuggestionsWithAll)
+				.then(Commands.argument("kit_name", StringArgument.string()).suggests(StarterCommandFunctions.activeKitSuggestionsWithAll)
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!permissionCheck(source)) { return 0; }
 
-					String kitNameInput = StringArgumentType.getString(command, "kit_name");
+					String kitNameInput = StringArgument.getString(command, "kit_name");
 					if (kitNameInput.equalsIgnoreCase("_all")) {
 						StarterGearFunctions.moveAllKitsToInactive();
 						MessageFunctions.sendTranslatableMessage(source, "collective.starterkit.message.movedkitsinactive", true, ChatFormatting.DARK_GREEN);
@@ -133,12 +133,12 @@ public class CommandStarterkit {
 				})))
 
 				.then(Commands.literal("activate")
-				.then(Commands.argument("kit_name", StringArgumentType.string()).suggests(StarterCommandFunctions.inactiveKitSuggestionsWithAll)
+				.then(Commands.argument("kit_name", StringArgument.string()).suggests(StarterCommandFunctions.inactiveKitSuggestionsWithAll)
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!permissionCheck(source)) { return 0; }
 
-					String kitNameInput = StringArgumentType.getString(command, "kit_name");
+					String kitNameInput = StringArgument.getString(command, "kit_name");
 					if (kitNameInput.equalsIgnoreCase("_all")) {
 						StarterGearFunctions.moveAllKitsToActive();
 						MessageFunctions.sendTranslatableMessage(source, "collective.starterkit.message.movedkitsactive", true, ChatFormatting.DARK_GREEN);
@@ -179,7 +179,7 @@ public class CommandStarterkit {
 				})))
 				.then(Commands.literal("give")
 				.then(Commands.argument("target", EntityArgument.player())
-				.then(Commands.argument("kit_name", StringArgumentType.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
+				.then(Commands.argument("kit_name", StringArgument.string()).suggests(StarterCommandFunctions.activeKitSuggestions)
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!permissionCheck(source)) { return 0; }
@@ -190,7 +190,7 @@ public class CommandStarterkit {
 					}
 
 					Player targetPlayer = EntityArgument.getPlayer(command, "target");
-					String kitName = Util.findCorrectKitNameFromInput(StringArgumentType.getString(command, "kit_name"));
+					String kitName = Util.findCorrectKitNameFromInput(StringArgument.getString(command, "kit_name"));
 					if (!Variables.starterGearEntries.containsKey(kitName)) {
 						MessageFunctions.sendTranslatableMessage(source, "collective.starterkit.message.starterkitexist", ChatFormatting.RED, kitName);
 						return 0;

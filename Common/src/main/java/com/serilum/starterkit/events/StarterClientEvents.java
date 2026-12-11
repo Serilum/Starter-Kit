@@ -1,6 +1,6 @@
 package com.serilum.starterkit.events;
 
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.starterkit.data.Constants;
 import com.serilum.starterkit.data.ConstantsClient;
 import com.serilum.starterkit.data.VariablesClient;

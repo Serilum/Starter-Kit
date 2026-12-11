@@ -1,7 +1,7 @@
 package com.serilum.starterkit.networking.packets;
 
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.starterkit.data.VariablesClient;
 import com.serilum.starterkit.util.Reference;
 import net.minecraft.network.FriendlyByteBuf;

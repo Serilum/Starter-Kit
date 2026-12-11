@@ -1,8 +1,8 @@
 package com.serilum.starterkit.networking.packets;
 
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Variables;
 import com.serilum.starterkit.functions.StarterCheckFunctions;

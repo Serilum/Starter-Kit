@@ -3,7 +3,7 @@ package com.serilum.starterkit;
 import com.serilum.starterkit.events.StarterClientEvents;
 import net.fabricmc.api.ClientModInitializer;
 import com.serilum.starterkit.util.Reference;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 

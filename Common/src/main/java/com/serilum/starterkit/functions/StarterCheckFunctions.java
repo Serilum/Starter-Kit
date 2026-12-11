@@ -1,6 +1,6 @@
 package com.serilum.starterkit.functions;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Variables;
 import net.minecraft.server.MinecraftServer;

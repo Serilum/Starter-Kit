@@ -1,8 +1,8 @@
 package com.serilum.starterkit.compat;
 
-import com.natamus.collective.functions.GearFunctions;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.NumberFunctions;
+import com.serilum.collective.functions.GearFunctions;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.NumberFunctions;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.TypedDataComponent;

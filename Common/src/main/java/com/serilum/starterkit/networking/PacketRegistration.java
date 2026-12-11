@@ -1,6 +1,6 @@
 package com.serilum.starterkit.networking;
 
-import com.natamus.collective.implementations.networking.api.Network;
+import com.serilum.collective.implementations.networking.api.Network;
 import com.serilum.starterkit.networking.packets.*;
 
 public class PacketRegistration {

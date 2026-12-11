@@ -1,12 +1,12 @@
 package com.serilum.starterkit.functions;
 
-import com.natamus.collective.data.GlobalVariables;
-import com.natamus.collective.functions.GearFunctions;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.NumberFunctions;
-import com.natamus.collective.functions.TaskFunctions;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.data.GlobalVariables;
+import com.serilum.collective.functions.GearFunctions;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.NumberFunctions;
+import com.serilum.collective.functions.TaskFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.starterkit.compat.CuriosTrinketsCompat;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Constants;

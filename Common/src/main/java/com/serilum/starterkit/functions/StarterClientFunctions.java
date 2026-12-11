@@ -1,6 +1,6 @@
 package com.serilum.starterkit.functions;
 
-import com.natamus.collective.functions.GearFunctions;
+import com.serilum.collective.functions.GearFunctions;
 import com.serilum.starterkit.data.Constants;
 import com.serilum.starterkit.data.ConstantsClient;
 import com.serilum.starterkit.data.VariablesClient;

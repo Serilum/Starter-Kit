@@ -1,7 +1,7 @@
 package com.serilum.starterkit.functions;
 
-import com.natamus.collective.functions.GearFunctions;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.GearFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.starterkit.data.Constants;
 import com.serilum.starterkit.data.Variables;
 import com.serilum.starterkit.util.Util;

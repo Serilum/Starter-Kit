@@ -1,8 +1,5 @@
 package com.serilum.starterkit.events;
 
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.ParseResults;
-import com.mojang.brigadier.context.CommandContextBuilder;
 import com.natamus.collective.functions.TaskFunctions;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Variables;
@@ -10,7 +7,8 @@ import com.serilum.starterkit.functions.StarterCheckFunctions;
 import com.serilum.starterkit.functions.StarterDataFunctions;
 import com.serilum.starterkit.functions.StarterGearFunctions;
 import com.serilum.starterkit.util.Reference;
-import net.minecraft.commands.CommandSourceStack;
+import com.serilum.starterkit.util.Util;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -76,29 +74,23 @@ public class StarterServerEvents {
 		}
 	}
 
-	public static void onCommand(String string, ParseResults<CommandSourceStack> parse) {
-		if (!ConfigHandler.enableFTBIslandCreateCompatibility) {
+	public static void onChangeDimension(ServerPlayer serverPlayer, ResourceKey<Level> dimension) {
+		if (!ConfigHandler.enableFTBTeamBasesCompatibility) {
 			return;
 		}
-		
-		CommandContextBuilder<CommandSourceStack> context = parse.getContext();
-		Command<CommandSourceStack> command = context.getCommand();
-		if (command == null) {
-			return;
-		}
-		
-		String cmdstr = command.toString().toLowerCase();
-		if (cmdstr.contains("ftbteamislands.commands.createislandcommand")) {
-			CommandSourceStack source = context.getSource();
-			
-			Entity sourceentity = source.getEntity();
-			if (sourceentity instanceof Player player) {
-				Level level = player.level();
 
-				if (!level.isClientSide()) {
-					StarterGearFunctions.initStarterKitHandle(level, player, null);
-				}
-			}
+		if (!Util.isFTBTeamBasesBaseDimension(dimension)) {
+			return;
 		}
+
+		String visitedBaseTag = Util.getVisitedFTBTeamBaseTag(dimension);
+		if (serverPlayer.entityTags().contains(visitedBaseTag)) {
+			return;
+		}
+
+		serverPlayer.addTag(visitedBaseTag);
+
+		StarterDataFunctions.resetTrackingForPlayer(serverPlayer);
+		StarterGearFunctions.initStarterKitHandle(serverPlayer.level(), serverPlayer, null);
 	}
 }

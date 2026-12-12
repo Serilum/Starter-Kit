@@ -35,7 +35,7 @@ public class StarterClientFunctions {
 			return;
 		}
 
-		ConstantsClient.mc.setScreenAndShow(new StarterKitInventoryScreen(player));
+		ConstantsClient.mc.setScreen(new StarterKitInventoryScreen(player));
 	}
 
 	public static void cycleChooseKitScreen(Player player, boolean next) {
@@ -77,7 +77,7 @@ public class StarterClientFunctions {
 			return;
 		}
 
-		ConstantsClient.mc.setScreenAndShow(new StarterKitInventoryScreen(player));
+		ConstantsClient.mc.setScreen(new StarterKitInventoryScreen(player));
 	}
 
 	public static void setCachedStarterKitInventory(Player player, int kitIndex) {

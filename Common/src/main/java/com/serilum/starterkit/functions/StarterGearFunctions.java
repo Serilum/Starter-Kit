@@ -4,10 +4,10 @@ import com.natamus.collective.data.GlobalVariables;
 import com.natamus.collective.functions.GearFunctions;
 import com.natamus.collective.functions.ItemFunctions;
 import com.natamus.collective.functions.MessageFunctions;
+import com.natamus.collective.functions.ModSlotFunctions;
 import com.natamus.collective.functions.NumberFunctions;
 import com.natamus.collective.functions.TaskFunctions;
 import com.natamus.collective.implementations.networking.api.Dispatcher;
-import com.serilum.starterkit.compat.CuriosTrinketsCompat;
 import com.serilum.starterkit.config.ConfigHandler;
 import com.serilum.starterkit.data.Constants;
 import com.serilum.starterkit.data.Variables;
@@ -167,7 +167,7 @@ public class StarterGearFunctions {
 		serverPlayer.inventoryMenu.sendAllDataToRemote();
 
 		runKitCommands(serverPlayer, kitName);
-		runCommandsAtPlayer(serverPlayer, CuriosTrinketsCompat.getModSlotCommands(Variables.starterKitModSlotGear.getOrDefault(kitName, "")));
+		ModSlotFunctions.setPlayerModSlotGearFromString(serverPlayer, Variables.starterKitModSlotGear.getOrDefault(kitName, ""));
 
 		Dispatcher.sendToClient(new ToClientSelectFirstSlotPacket(), serverPlayer);
 		return kitName;
@@ -176,7 +176,7 @@ public class StarterGearFunctions {
 	public static String createStarterKitFile(Player player, String kitName, boolean adding) {
 		String playerGearString = GearFunctions.getGearStringFromPlayer(player, ConfigHandler.usePotionEffectsInStarterKit);
 
-		String modSlotGearString = CuriosTrinketsCompat.getModSlotGearStringFromPlayer(player);
+		String modSlotGearString = ModSlotFunctions.getModSlotGearStringFromPlayer(player);
 		if (!modSlotGearString.isEmpty()) {
 			playerGearString += "\n" + modSlotGearString;
 		}
@@ -309,9 +309,9 @@ public class StarterGearFunctions {
 			for (File file : files) {
 				String kitName = file.getName().replace(".txt", "");
 				String kitFileContent = Files.readString(Paths.get(file.getAbsolutePath()));
-				Variables.starterGearEntries.put(kitName, CuriosTrinketsCompat.getGearStringWithoutModSlots(kitFileContent));
+				Variables.starterGearEntries.put(kitName, ModSlotFunctions.getGearStringWithoutModSlots(kitFileContent));
 
-				String modSlotGearString = CuriosTrinketsCompat.getModSlotGearString(kitFileContent);
+				String modSlotGearString = ModSlotFunctions.getModSlotGearString(kitFileContent);
 				if (!modSlotGearString.isEmpty()) {
 					Variables.starterKitModSlotGear.put(kitName, modSlotGearString);
 				}
@@ -541,7 +541,7 @@ public class StarterGearFunctions {
 		StringBuilder kitItems = new StringBuilder();
 		if (Variables.starterGearEntries.containsKey(kitName)) {
 			List<ItemStack> kitItemList = GearFunctions.getItemStackListFromGearString(Variables.starterGearEntries.get(kitName));
-			kitItemList.addAll(CuriosTrinketsCompat.getModSlotItems(Variables.starterKitModSlotGear.getOrDefault(kitName, "")));
+			kitItemList.addAll(ModSlotFunctions.getModSlotItems(Variables.starterKitModSlotGear.getOrDefault(kitName, "")));
 
 			for (ItemStack itemStack : kitItemList) {
 				if (itemStack.isEmpty()) {
